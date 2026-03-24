@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da palavra</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="pergunta">
+    <h1>Jogo da palavra</h1>
+    <p>Tente Advinhar os personagens do The Last of Us </p>
+    <div id="resp"></div>
+    
+    <button onclick="entrar()">Entrar</button>
+    </div>
+
+    <script>
+        var acertos = 0;
+    const jogadores = ["Joel Miller", "Ellie", "Tess","Tommy","Abby"];
+    const dicas = ["1- Homem mais velho, sério, protetor, estilo pai durão.","2- Adolescente sarcástica, corajosa, imune e curiosa.","3- Mulher forte, prática, líder e bem direta. ","4- Irmão leal, mais calmo, tenta ser justo. ","5- Forte, determinada, focada em vingança."];
+
+
+    for(pos = 0; pos < dicas.length; pos++){
+        document.getElementById("resp").innerHTML += dicas[pos] + "<br> <br>";
+    }
+
+
+
+    function entrar() {
+   
+
+    const chances = 3; 
+
+
+    for (let posicao = 0; posicao < jogadores.length; posicao++) {
+        let tentativa = 1;
+        let acertou = false;
+
+        
+        while (tentativa <= chances && acertou == false) {
+            let resposta = prompt("Dica: " + dicas[posicao] + "\nTentativa " + tentativa + " de " + chances);
+            
+            if (resposta === null) { 
+                alert("cancelado!");
+                return;
+            }
+
+           
+            if (resposta.trim().toLowerCase() === jogadores[posicao].toLowerCase()) {
+                alert("Acertou! O jogador é " + jogadores[posicao]);
+                acertou = true;
+                acertos++
+            } else {
+                alert("Errado!");
+                tentativa++;
+            }
+        }
+
+        
+        if (!acertou) {
+            alert("As chances acabaram! O personagem era: " + jogadores[posicao]);
+        }
+    }
+
+    alert("Fim do jogo! você acertou "+ acertos + " Obrigado por jogar!");
+}
+</script>
+</body>
+</html>
